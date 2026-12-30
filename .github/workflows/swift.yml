@@ -1,0 +1,21 @@
+name: Swift tests
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and test the Swift package
+        working-directory: macos
+        run: |
+          swift --version
+          swift build
+          swift test

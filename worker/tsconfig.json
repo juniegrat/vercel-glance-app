@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  // The self-check runs under Node, not workerd: it imports node:assert and a
+  // .ts path, neither of which fits the worker's type environment. Node
+  // type-strips it at run time, so it is checked by running, not by tsc.
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts"]
+}

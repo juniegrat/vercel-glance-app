@@ -1,0 +1,17 @@
+{
+  "name": "vercel-glance-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:temporary": "wrangler deploy --temporary",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && node --experimental-transform-types --disable-warning=ExperimentalWarning src/index.test.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250705.0",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.102.0"
+  }
+}

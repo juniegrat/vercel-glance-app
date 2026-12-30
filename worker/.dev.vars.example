@@ -1,0 +1,20 @@
+# vercel-glance worker — local dev secrets (copy to .dev.vars, never commit)
+# Synced with wrangler.jsonc vars + README. Structure managed per env-file-management conventions.
+
+# ── Required ──────────────────────────────────────────────
+# HMAC secret from Vercel → Settings → Webhooks (must match the webhook config)
+VERCEL_WEBHOOK_SECRET=
+
+# ── Push targets (at least one recommended) ───────────────
+# ntfy.sh topic name — subscribe in the ntfy iOS app to the same topic
+NTFY_TOPIC=
+
+# Comma-separated Expo push tokens (ExponentPushToken[...]) for the native app
+EXPO_PUSH_TOKENS=
+
+# ── Optional ──────────────────────────────────────────────
+# Self-hosted ntfy server (defaults to https://ntfy.sh via wrangler.jsonc vars)
+# NTFY_SERVER=https://ntfy.example.com
+
+# Optional bearer token for an authenticated ntfy server
+NTFY_TOKEN=
